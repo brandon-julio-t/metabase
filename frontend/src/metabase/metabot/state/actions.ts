@@ -1,6 +1,7 @@
 import { type UnknownAction, isRejected, nanoid } from "@reduxjs/toolkit";
 import { push } from "react-router-redux";
 import { P, isMatching, match } from "ts-pattern";
+import { t } from "ttag";
 import _ from "underscore";
 
 import {
@@ -81,6 +82,13 @@ const handleResponseError = (
   metabotName: string,
 ): HandledResponseError => {
   return match(error)
+    .with({ status: 400 }, () => ({
+      error: { type: "http_error", message: t`Invalid request format` },
+      display: {
+        type: "message" as const,
+        message: METABOT_ERR_MSG.format(t`Invalid request format`),
+      },
+    }))
     .with(
       { message: P.string.startsWith("Response status: 401") },
       { status: 401 },
