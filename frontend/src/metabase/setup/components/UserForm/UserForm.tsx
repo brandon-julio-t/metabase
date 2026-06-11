@@ -4,9 +4,13 @@ import _ from "underscore";
 import * as Yup from "yup";
 
 import { FormInput } from "metabase/common/components/FormInput";
-import { FormSubmitButton } from "metabase/common/components/FormSubmitButton";
 import { useValidatePassword } from "metabase/common/hooks";
-import { Form, FormProvider, useFormSubmitButton } from "metabase/forms";
+import {
+  Form,
+  FormProvider,
+  FormSubmitButton,
+  useFormSubmitButton,
+} from "metabase/forms";
 import type { UserInfo } from "metabase/redux/store";
 import { Flex } from "metabase/ui";
 import * as Errors from "metabase/utils/errors";
@@ -110,9 +114,9 @@ const UserFormSubmitButton = () => {
   return (
     <Flex align="center">
       <FormSubmitButton
-        title={t`Next`}
-        activeTitle={t`Saving`}
-        primary={status === "idle"}
+        label={t`Next`}
+        activeLabel={t`Saving`}
+        variant={status === "idle" ? "filled" : "default"}
       />
     </Flex>
   );

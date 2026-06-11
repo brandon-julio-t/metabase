@@ -8,9 +8,8 @@ import {
   getSubmitButtonLabel,
 } from "metabase/actions/utils";
 import { FormErrorMessage } from "metabase/common/components/FormErrorMessage";
-import { FormSubmitButton } from "metabase/common/components/FormSubmitButton";
-import { Form, FormProvider } from "metabase/forms";
-import { Button, Flex } from "metabase/ui";
+import { Form, FormProvider, FormSubmitButton } from "metabase/forms";
+import { Button, type ButtonProps, Flex } from "metabase/ui";
 import type {
   ActionFormInitialValues,
   ParameterId,
@@ -19,6 +18,13 @@ import type {
 } from "metabase-types/api";
 
 import { ActionFormFieldWidget } from "../ActionFormFieldWidget";
+
+const SUBMIT_BUTTON_COLORS: Record<string, ButtonProps["color"]> = {
+  primary: "brand",
+  danger: "error",
+  success: "success",
+  warning: "warning",
+};
 
 interface ActionFormProps {
   action: WritebackAction;
@@ -57,10 +63,11 @@ function ActionForm({
   );
 
   const submitButtonProps = useMemo(() => {
-    const variant = getSubmitButtonColor(action);
+    const color = getSubmitButtonColor(action);
     return {
-      title: getSubmitButtonLabel(action),
-      [variant]: true,
+      label: getSubmitButtonLabel(action),
+      variant: "filled" as const,
+      color: SUBMIT_BUTTON_COLORS[color] ?? "brand",
     };
   }, [action]);
 
