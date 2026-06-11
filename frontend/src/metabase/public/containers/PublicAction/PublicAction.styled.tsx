@@ -24,10 +24,6 @@ export const FormContainer = styled.div`
   flex-direction: column;
   width: 430px;
 
-  button[type="submit"] {
-    width: 100%;
-  }
-
   ${breakpointMaxSmall} {
     width: 100%;
     padding: 0 0.5rem;

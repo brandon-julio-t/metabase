@@ -9,7 +9,7 @@ import {
 } from "metabase/actions/utils";
 import { FormErrorMessage } from "metabase/common/components/FormErrorMessage";
 import { Form, FormProvider, FormSubmitButton } from "metabase/forms";
-import { Button, type ButtonProps, Flex } from "metabase/ui";
+import { Button, Flex } from "metabase/ui";
 import type {
   ActionFormInitialValues,
   ParameterId,
@@ -18,13 +18,6 @@ import type {
 } from "metabase-types/api";
 
 import { ActionFormFieldWidget } from "../ActionFormFieldWidget";
-
-const SUBMIT_BUTTON_COLORS: Record<string, ButtonProps["color"]> = {
-  primary: "brand",
-  danger: "error",
-  success: "success",
-  warning: "warning",
-};
 
 interface ActionFormProps {
   action: WritebackAction;
@@ -37,6 +30,8 @@ interface ActionFormProps {
   // and they will be submitted together in batch.
   hiddenFields?: ParameterId[];
 
+  submitButtonFullWidth?: boolean;
+
   onSubmit: (
     parameters: ParametersForActionExecution,
     actions: FormikHelpers<ParametersForActionExecution>,
@@ -48,6 +43,7 @@ function ActionForm({
   action,
   initialValues: rawInitialValues = {},
   hiddenFields = [],
+  submitButtonFullWidth,
   onSubmit,
   onClose,
 }: ActionFormProps): JSX.Element {
@@ -62,14 +58,15 @@ function ActionForm({
     [form, hiddenFields],
   );
 
-  const submitButtonProps = useMemo(() => {
-    const color = getSubmitButtonColor(action);
-    return {
+  const submitButtonProps = useMemo(
+    () => ({
       label: getSubmitButtonLabel(action),
-      variant: "filled" as const,
-      color: SUBMIT_BUTTON_COLORS[color] ?? "brand",
-    };
-  }, [action]);
+      variant: "filled",
+      color: getSubmitButtonColor(action),
+      fullWidth: submitButtonFullWidth,
+    }),
+    [action, submitButtonFullWidth],
+  );
 
   const handleSubmit = useCallback(
     (

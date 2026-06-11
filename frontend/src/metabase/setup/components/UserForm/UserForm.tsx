@@ -5,12 +5,7 @@ import * as Yup from "yup";
 
 import { FormInput } from "metabase/common/components/FormInput";
 import { useValidatePassword } from "metabase/common/hooks";
-import {
-  Form,
-  FormProvider,
-  FormSubmitButton,
-  useFormSubmitButton,
-} from "metabase/forms";
+import { Form, FormProvider, FormSubmitButton } from "metabase/forms";
 import type { UserInfo } from "metabase/redux/store";
 import { Flex } from "metabase/ui";
 import * as Errors from "metabase/utils/errors";
@@ -102,22 +97,14 @@ export const UserForm = ({ user, isHosted, onSubmit }: UserFormProps) => {
           title={t`Confirm your password`}
           placeholder={t`Shhh... but one more time so we get it right`}
         />
-        <UserFormSubmitButton />
+        <Flex align="center">
+          <FormSubmitButton
+            label={t`Next`}
+            activeLabel={t`Saving`}
+            variant="filled"
+          />
+        </Flex>
       </Form>
     </FormProvider>
-  );
-};
-
-const UserFormSubmitButton = () => {
-  const { status } = useFormSubmitButton({ isDisabled: false });
-
-  return (
-    <Flex align="center">
-      <FormSubmitButton
-        label={t`Next`}
-        activeLabel={t`Saving`}
-        variant={status === "idle" ? "filled" : "default"}
-      />
-    </Flex>
   );
 };
