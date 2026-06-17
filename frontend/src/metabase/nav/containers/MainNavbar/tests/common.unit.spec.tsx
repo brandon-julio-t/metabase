@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 
 import { screen, within } from "__support__/ui";
 import { createMockModelResult } from "metabase/browse/models/test-utils";
-import { ROOT_COLLECTION } from "metabase/collections/constants";
+import { ROOT_COLLECTION } from "metabase/common/collections/constants";
 import * as Urls from "metabase/urls";
 import {
   createMockCard,

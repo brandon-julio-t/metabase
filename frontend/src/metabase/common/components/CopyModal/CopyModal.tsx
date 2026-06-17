@@ -1,7 +1,7 @@
 import { dissoc } from "icepick";
 import { t } from "ttag";
 
-import { useGetDefaultCollectionId } from "metabase/collections/hooks";
+import { useGetDefaultCollectionId } from "metabase/common/collections/hooks";
 import { CopyDashboardFormConnected } from "metabase/common/components/CopyDashboardForm";
 import { useEscapeToCloseModal } from "metabase/common/hooks/use-escape-to-close-modal";
 import { DocumentCopyForm } from "metabase/documents/components/DocumentCopyForm/DocumentCopyForm";
