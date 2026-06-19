@@ -77,6 +77,19 @@ const getEvenlySpacedIndices = (
   return Array.from(result);
 };
 
+const COMPACT_FORMAT_BOUNDARIES = [
+  1_000, 1_000_000, 1_000_000_000, 1_000_000_000_000,
+];
+
+const getCompactBoundaryValues = (min: number, max: number): number[] => {
+  return COMPACT_FORMAT_BOUNDARIES.flatMap((boundary) => [
+    boundary - 1,
+    boundary,
+    -boundary + 1,
+    -boundary,
+  ]).filter((value) => value >= min && value <= max);
+};
+
 const getValuesToMeasure = (min: number, max: number): number[] => {
   if (min === max) {
     return [min];
@@ -90,7 +103,7 @@ const getValuesToMeasure = (min: number, max: number): number[] => {
     middleValues.push(min + step * i);
   }
 
-  return [...middleValues, min, max];
+  return [...middleValues, min, max, ...getCompactBoundaryValues(min, max)];
 };
 
 /**
